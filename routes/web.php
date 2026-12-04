@@ -9,10 +9,32 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\AuthController;
 
 Route::get('/', function () {
-    return redirect("/students/");
+    return auth()->check()
+        ? redirect()->route('courses.index')
+        : redirect()->route('login');
 });
 
-Route::resource('students', StudentController::class);
-Route::resource('courses', CourseController::class);
+Route::middleware('auth')->group(function() {
+
+    Route::resource('students', StudentController::class);
+
+    Route::resource('courses', CourseController::class);
+
+    Route::post('/logout', [AuthController::class, 'logout'])->name('users.logout');
+
+});
+
+Route::middleware('guest')->group(function() {
+    
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('users.register');
+
+    Route::post('/register', [AuthController::class, 'register'])->name('users.register.submit');
+
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+
+    Route::post('/login', [AuthController::class, 'login'])->name('users.login.submit');
+
+});
