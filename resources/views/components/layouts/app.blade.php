@@ -1,4 +1,6 @@
 @props(['title' => 'Home'])
+<script src ="{{ asset('js/courses.js') }}" defer></script>
+<script src="{{ asset('js/students.js') }}" defer></script>
 
 <!DOCTYPE html>
 <html lang="en">
