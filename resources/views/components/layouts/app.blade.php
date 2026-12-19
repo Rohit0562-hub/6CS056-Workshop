@@ -1,5 +1,7 @@
+
 @props(['title' => 'Home'])
-<script src ="{{ asset('js/courses.js') }}" defer></script>
+@vite(['resources/css/app.css','resources/js/app.js'])
+<script src="{{ asset('js/courses.js') }}" defer></script>
 <script src="{{ asset('js/students.js') }}" defer></script>
 
 <!DOCTYPE html>
@@ -10,14 +12,16 @@
     <title>{{ $title }} | Training Institue</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
-<body>
+<body class="min-h-screen flex flex-col bg-gray-50">
+
     <x-navbar />
 
-    <main class="container">
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
         <x-alert />
         {{ $slot }}
     </main>
 
     <x-footer />
+
 </body>
 </html>
